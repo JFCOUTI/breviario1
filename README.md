@@ -1,6 +1,6 @@
 # Breviário Romano (rubricas de 1960)
 
-Laudes, Prima (com o Martirológio), Terça, Sexta, Noa, Vésperas e Completas em latim e português, de 2026 a 2040. Funciona sem internet.
+Laudes, Prima (com o Martirológio), Terça, Sexta, Noa, Vésperas e Completas em latim e português, de 2026 a 2040, com as festas próprias do Brasil. Funciona sem internet.
 
 Textos do projeto Divinum Officium (MIT), com adaptações. Livro de oração, sem aprovação eclesiástica.
 
