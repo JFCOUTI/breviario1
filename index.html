@@ -168,7 +168,7 @@ function pinta(){
   if(par2){const a=v1?e.d:on,b=v1?am:e.d,f=z=>z.getDate()+'/'+(z.getMonth()+1),q=e.h===5?['Primeiras Vésperas','Segundas Vésperas']:['Completas da véspera','Completas do dia'];
     $('vp1').textContent=`${q[0]} (${f(a)})`;$('vp2').textContent=`${q[1]} (${f(b)})`;$('vp1').setAttribute('aria-pressed',v1);$('vp2').setAttribute('aria-pressed',!v1)}
   let h=`<h2>${li==='l'?HL[e.h]:HN[e.h]}</h2>`;
-  let xi=-2;if(e.h===6){xi=it.findIndex(y=>y[0]==='t'&&/exame de consciência/.test(P[y[1]][1]));if(xi<0)h+=exame()}
+  let xi=-2;const ci=e.h===6?it.findIndex(y=>y[0]==='t'&&/Eu me confesso/.test(P[y[1]][1])):-2;if(e.h===6){xi=it.findIndex(y=>y[0]==='t'&&/exame de consciência/.test(P[y[1]][1]));if(xi<0)h+=exame()}
   for(const[yi,y]of it.entries()){
     if(y[0]==='h')h+=`<h3>${tit(y[1],y[2])}</h3>`;
     else if(y[0]==='t')h+=bloco(y[1]);
@@ -179,9 +179,9 @@ function pinta(){
     else if(y[0]==='d')h+=`<details><summary>${tit(y[2]+' (em silêncio)',y[3])}</summary>${bloco(y[1])}</details>`;
     else{if(y[1]>=0)h+=ant(y[1]);h+=y[2].map(z=>salmo(z,g,y[1])).join('');if(y[1]>=0)h+=ant(y[1],1)}
     if(yi===xi)h+=exame()+`<h3>${tit('Pai-Nosso e Confiteor','Confíteor')}</h3>`;
+    if(yi===ci)h+=INT+(it[yi+1][0]==='P'?`<h3>${tit('Salmos','Psalmi')}</h3>`:`<h3>${tit('Abertura','Initium')}</h3>`);
   }
   if(usou&&li!=='l')h+='<p class="nt">° Tradução feita para este livrinho, sem revisão.</p>';
-  if(e.h===6)h+=INT;
   h+=`<button type="button" id="prh">${e.h===7?'Hora seguinte: Laudes':e.h<6?'Hora seguinte: '+HN[e.h+1]:'Matinas de amanhã'} →</button>`;
   $('hora').innerHTML=h;if($('exac')){exat();inliga()}$('qual').textContent=HN[e.h];$('qual').setAttribute('aria-label','Hora: '+HN[e.h]+'. Escolher outra');
   document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===e.h));
